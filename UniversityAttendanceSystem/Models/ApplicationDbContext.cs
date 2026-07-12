@@ -1,8 +1,9 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
+using System.Data.Entity.ModelConfiguration.Conventions;
 using System.Linq;
 using System.Web;
-using System.Data.Entity;
 using UniversityAttendanceSystem.Models;
 
 namespace UniversityAttendanceSystem.Data
@@ -24,5 +25,13 @@ namespace UniversityAttendanceSystem.Data
         public DbSet<AcademicYear> AcademicYears { get; set; }
         public DbSet<Attendance> Attendances { get; set; }
         public DbSet<Account> Accounts { get; set; }
+
+
+        protected override void OnModelCreating(DbModelBuilder modelBuilder)
+        {
+            modelBuilder.Conventions.Remove<OneToManyCascadeDeleteConvention>();
+
+            base.OnModelCreating(modelBuilder);
+        }
     }
 }
