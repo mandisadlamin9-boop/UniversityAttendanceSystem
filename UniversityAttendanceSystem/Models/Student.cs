@@ -37,6 +37,9 @@ namespace UniversityAttendanceSystem.Models
 
         [Required]
         public int ProgrammeId { get; set; }
+        public int? AccountId { get; set; }
+
+        public virtual Account Account { get; set; }
 
         // Navigation Property
         public virtual Programme Programme { get; set; }

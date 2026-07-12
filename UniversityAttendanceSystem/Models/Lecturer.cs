@@ -35,6 +35,11 @@ namespace UniversityAttendanceSystem.Models
         [Required]
         public int DepartmentId { get; set; }
 
+        public int? AccountId { get; set; }
+
+        public virtual Account Account { get; set; }
+
+
         // Navigation Property
         public virtual Department Department { get; set; }
     }
