@@ -1,0 +1,255 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>@ViewBag.Title - University Attendance System</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet" />
+
+    <!-- Font Awesome -->
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+          rel="stylesheet" />
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet" />
+
+    <!-- Dashboard CSS -->
+    <link rel="stylesheet"
+          href="@Url.Content("~/Content/dashboard.css")" />
+</head>
+
+<body>
+
+    <div class="dashboard-shell">
+
+        <!-- SIDEBAR -->
+        <aside class="dashboard-sidebar" id="dashboardSidebar">
+
+            <div class="sidebar-brand">
+
+                <div class="brand-icon">
+                    <i class="fa-solid fa-shield-halved"></i>
+                </div>
+
+                <div class="brand-text">
+                    <strong>University</strong>
+                    <span>Attendance System</span>
+                </div>
+
+            </div>
+
+
+            <div class="sidebar-section">
+
+                <span class="sidebar-section-title">
+                    MAIN MENU
+                </span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="@Url.Action("Index", "Dashboard")"
+                       class="sidebar-link active">
+
+                        <i class="fa-solid fa-grid-2"></i>
+
+                        <span>Dashboard</span>
+
+                    </a>
+
+
+                    <a href="#" class="sidebar-link">
+
+                        <i class="fa-solid fa-calendar-check"></i>
+
+                        <span>Attendance</span>
+
+                    </a>
+
+
+                    <a href="#" class="sidebar-link">
+
+                        <i class="fa-solid fa-users"></i>
+
+                        <span>Students</span>
+
+                    </a>
+
+
+                    <a href="#" class="sidebar-link">
+
+                        <i class="fa-solid fa-book-open"></i>
+
+                        <span>Modules</span>
+
+                    </a>
+
+
+                    <a href="#" class="sidebar-link">
+
+                        <i class="fa-solid fa-chart-line"></i>
+
+                        <span>Reports</span>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="sidebar-section">
+
+                <span class="sidebar-section-title">
+                    SYSTEM
+                </span>
+
+                <nav class="sidebar-navigation">
+
+                    <a href="#" class="sidebar-link">
+
+                        <i class="fa-solid fa-gear"></i>
+
+                        <span>Settings</span>
+
+                    </a>
+
+                </nav>
+
+            </div>
+
+
+            <div class="sidebar-bottom">
+
+                <div class="sidebar-help-card">
+
+                    <div class="help-icon">
+                        <i class="fa-solid fa-circle-question"></i>
+                    </div>
+
+                    <div>
+                        <strong>Need help?</strong>
+                        <small>Contact support</small>
+                    </div>
+
+                </div>
+
+
+                <a href="@Url.Action("Logout", "Account")"
+                   class="sidebar-link logout-link">
+
+                    <i class="fa-solid fa-right-from-bracket"></i>
+
+                    <span>Sign out</span>
+
+                </a>
+
+            </div>
+
+        </aside>
+
+
+        <!-- MAIN AREA -->
+        <main class="dashboard-main">
+
+            <!-- TOPBAR -->
+            <header class="dashboard-topbar">
+
+                <button class="sidebar-toggle"
+                        id="sidebarToggle"
+                        type="button">
+
+                    <i class="fa-solid fa-bars"></i>
+
+                </button>
+
+
+                <div class="topbar-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text"
+                           placeholder="Search anything..." />
+
+                </div>
+
+
+                <div class="topbar-actions">
+
+                    <button class="topbar-icon-button"
+                            type="button"
+                            id="themeToggle">
+
+                        <i class="fa-solid fa-moon"></i>
+
+                    </button>
+
+
+                    <button class="topbar-icon-button notification-button"
+                            type="button">
+
+                        <i class="fa-regular fa-bell"></i>
+
+                        <span class="notification-dot"></span>
+
+                    </button>
+
+
+                    <div class="topbar-divider"></div>
+
+
+                    <div class="user-profile">
+
+                        <div class="user-avatar">
+                            A
+                        </div>
+
+                        <div class="user-details">
+
+                            <strong>Administrator</strong>
+
+                            <span>System Administrator</span>
+
+                        </div>
+
+                        <i class="fa-solid fa-chevron-down profile-arrow"></i>
+
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- PAGE CONTENT -->
+            <section class="dashboard-content">
+
+                @RenderBody()
+
+            </section>
+
+        </main>
+
+    </div>
+
+
+    <!-- MOBILE OVERLAY -->
+    <div class="sidebar-overlay"
+         id="sidebarOverlay">
+    </div>
+
+
+    <!-- JavaScript -->
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script src="@Url.Content("~/Scripts/dashboard.js")"></script>
+
+    @RenderSection("scripts", required: false)
+
+</body>
+</html>
