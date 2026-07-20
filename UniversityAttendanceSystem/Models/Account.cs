@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations;
 using System.Linq;
 using System.Web;
 using UniversityAttendanceSystem.Utilities.Enums;
-using UniversityAttendanceSystem.Utilities.Enums.UniversityAttendanceSystem.Utilities.Enums;
+
 
 namespace UniversityAttendanceSystem.Models
 {

@@ -5,13 +5,10 @@ using System.Web;
 
 namespace UniversityAttendanceSystem.Utilities.Enums
 {
-    namespace UniversityAttendanceSystem.Utilities.Enums
+    public enum UserRole
     {
-        public enum UserRole
-        {
-            Administrator = 1,
-            Lecturer = 2,
-            Student = 3
-        }
+        Administrator = 1,
+        Lecturer = 2,
+        Student = 3
     }
 }

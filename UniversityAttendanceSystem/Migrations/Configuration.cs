@@ -12,12 +12,36 @@
             AutomaticMigrationsEnabled = false;
         }
 
-        protected override void Seed(UniversityAttendanceSystem.Data.ApplicationDbContext context)
+        protected override void Seed(
+    UniversityAttendanceSystem.Data.ApplicationDbContext context)
         {
-            //  This method will be called after migrating to the latest version.
+            context.Accounts.AddOrUpdate(
+                a => a.Email,
 
-            //  You can use the DbSet<T>.AddOrUpdate() helper extension method
-            //  to avoid creating duplicate seed data.
+                new UniversityAttendanceSystem.Models.Account
+                {
+                    Email = "admin@university.ac.za",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("Admin@123"),
+                    Role = UniversityAttendanceSystem.Utilities.Enums.UserRole.Administrator,
+                    IsActive = true
+                },
+
+                new UniversityAttendanceSystem.Models.Account
+                {
+                    Email = "lecturer@university.ac.za",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("Lecturer@123"),
+                    Role = UniversityAttendanceSystem.Utilities.Enums.UserRole.Lecturer,
+                    IsActive = true
+                },
+
+                new UniversityAttendanceSystem.Models.Account
+                {
+                    Email = "student@university.ac.za",
+                    PasswordHash = BCrypt.Net.BCrypt.HashPassword("Student@123"),
+                    Role = UniversityAttendanceSystem.Utilities.Enums.UserRole.Student,
+                    IsActive = true
+                }
+            );
         }
     }
 }
