@@ -14,11 +14,21 @@ namespace UniversityAttendanceSystem.Controllers
             _authenticationService = new AuthenticationService();
         }
 
+
+        // =====================================================
+        // GET: Account/Login
+        // =====================================================
+
         [HttpGet]
         public ActionResult Login()
         {
             return View(new LoginViewModel());
         }
+
+
+        // =====================================================
+        // POST: Account/Login
+        // =====================================================
 
         [HttpPost]
         [ValidateAntiForgeryToken]
@@ -29,15 +39,30 @@ namespace UniversityAttendanceSystem.Controllers
                 return View(model);
             }
 
-            bool isAuthenticated = _authenticationService.Login(model.UsernameOrEmail, model.Password);
+
+            bool isAuthenticated =
+                _authenticationService.Login(
+                    model.UsernameOrEmail,
+                    model.Password
+                );
+
 
             if (!isAuthenticated)
             {
-                ModelState.AddModelError("", "Invalid username/email or password.");
+                ModelState.AddModelError(
+                    "",
+                    "Invalid username/email or password."
+                );
+
                 return View(model);
             }
 
-            return RedirectToAction("Dashboard");
+
+            // Successful login
+            return RedirectToAction(
+                "Index",
+                "Dashboard"
+            );
         }
     }
 }
