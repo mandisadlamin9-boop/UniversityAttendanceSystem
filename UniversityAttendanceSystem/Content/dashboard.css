@@ -834,34 +834,36 @@ button {
 }
 
 
-/* =========================================================
+ /* =========================================================
    ATTENDANCE CHART
 ========================================================= */
-
 .chart-container {
     display: flex;
-    height: 245px;
-    gap: 15px;
+    gap: 18px;
+    height: 260px;
 }
 
 .chart-y-axis {
-    width: 35px;
+    width: 40px;
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-bottom: 25px;
+    padding-bottom: 28px;
 }
 
     .chart-y-axis span {
         color: var(--dashboard-muted);
-        font-size: 9px;
+        font-size: 10px;
         text-align: right;
     }
 
 .chart-area {
     position: relative;
     flex: 1;
-    min-width: 0;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-around;
+    padding-bottom: 25px;
 }
 
 .chart-grid-lines {
@@ -870,46 +872,38 @@ button {
     display: flex;
     flex-direction: column;
     justify-content: space-between;
+    pointer-events: none;
 }
 
     .chart-grid-lines span {
         width: 100%;
-        height: 1px;
         border-top: 1px dashed var(--dashboard-border);
     }
 
-.chart-bars {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    align-items: flex-end;
-    justify-content: space-around;
-    gap: 12px;
-    padding: 0 10px;
-}
-
 .chart-column {
-    height: 100%;
+    position: relative;
+    z-index: 2;
     flex: 1;
+    height: 100%;
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: flex-end;
-    gap: 9px;
+    align-items: center;
+    gap: 10px;
 }
 
-    .chart-column > span {
+    .chart-column span {
         color: var(--dashboard-muted);
-        font-size: 9px;
+        font-size: 10px;
+        font-weight: 500;
     }
 
 .chart-bar {
-    width: min(34px, 70%);
-    min-height: 20px;
-    border-radius: 7px 7px 3px 3px;
-    background: linear-gradient( 180deg, #a855f7, #4f46e5 );
-    box-shadow: 0 -5px 18px rgba(124, 58, 237, 0.18);
-    animation: chartBarGrow 0.8s ease forwards;
+    width: 32px;
+    border-radius: 10px 10px 4px 4px;
+    background: linear-gradient(180deg,#a855f7,#4f46e5);
+    box-shadow: 0 10px 25px rgba(124,58,237,.25);
+    animation: chartBarGrow .7s ease;
     transform-origin: bottom;
 }
 
@@ -955,117 +949,174 @@ button {
     display: flex;
     align-items: center;
     justify-content: space-between;
+    margin-top: 18px;
     padding-top: 18px;
-    margin-top: 5px;
     border-top: 1px solid var(--dashboard-border);
 }
 
     .chart-summary > div {
         display: flex;
         align-items: center;
-        gap: 7px;
+        gap: 8px;
         color: var(--dashboard-muted);
-        font-size: 10px;
+        font-size: 11px;
     }
 
 .summary-dot {
-    width: 7px;
-    height: 7px;
+    width: 8px;
+    height: 8px;
     border-radius: 50%;
     background: #a855f7;
 }
 
 .chart-summary strong {
     color: var(--dashboard-text);
-    font-size: 14px;
+    font-size: 15px;
+    font-weight: 700;
 }
-
-
 /* =========================================================
-   QUICK ACTIONS
+   ATTENDANCE CHART
 ========================================================= */
 
-.quick-actions {
+.chart-container {
+    display: flex;
+    gap: 18px;
+    min-height: 260px;
+}
+
+.chart-y-axis {
+    width: 40px;
     display: flex;
     flex-direction: column;
-    gap: 9px;
+    justify-content: space-between;
+    padding-bottom: 28px;
 }
 
-.quick-action {
-    width: 100%;
-    min-height: 57px;
-    display: flex;
-    align-items: center;
-    gap: 11px;
-    padding: 8px 10px;
-    border: 1px solid transparent;
-    border-radius: 11px;
-    color: var(--dashboard-text);
-    text-align: left;
-    background: var(--dashboard-surface-light);
-    cursor: pointer;
-    transition: all 0.25s ease;
-}
-
-    .quick-action:hover {
-        border-color: rgba(124, 58, 237, 0.35);
-        transform: translateX(3px);
-    }
-
-    .quick-action > span:nth-child(2) {
-        flex: 1;
-    }
-
-    .quick-action strong {
-        display: block;
-        font-size: 11px;
-        font-weight: 600;
-    }
-
-    .quick-action small {
-        display: block;
-        margin-top: 3px;
-        color: var(--dashboard-muted);
-        font-size: 9px;
-    }
-
-    .quick-action > i {
+    .chart-y-axis span {
         color: var(--dashboard-muted);
         font-size: 10px;
+        text-align: right;
     }
 
-.quick-action-icon {
-    width: 36px;
-    height: 36px;
+.chart-area {
+    position: relative;
+    flex: 1;
+    min-width: 0;
     display: flex;
-    align-items: center;
-    justify-content: center;
-    flex-shrink: 0;
-    border-radius: 10px;
-    font-size: 13px;
+    align-items: flex-end;
+    justify-content: space-evenly;
+    padding-bottom: 25px;
 }
 
-    .quick-action-icon.purple {
-        color: #c084fc;
-        background: rgba(168, 85, 247, 0.14);
+.chart-grid-lines {
+    position: absolute;
+    inset: 0 0 25px 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    pointer-events: none;
+    z-index: 1;
+}
+
+    .chart-grid-lines span {
+        width: 100%;
+        border-top: 1px dashed var(--dashboard-border);
     }
 
-    .quick-action-icon.blue {
-        color: #60a5fa;
-        background: rgba(59, 130, 246, 0.14);
+.chart-column {
+    position: relative;
+    z-index: 2;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    align-items: center;
+    gap: 10px;
+}
+
+    .chart-column span {
+        color: var(--dashboard-muted);
+        font-size: 10px;
+        font-weight: 500;
     }
 
-    .quick-action-icon.green {
-        color: #34d399;
-        background: rgba(16, 185, 129, 0.14);
+.chart-bar {
+    width: min(32px, 70%);
+    border-radius: 10px 10px 4px 4px;
+    background: linear-gradient(180deg, #a855f7, #4f46e5);
+    box-shadow: 0 10px 25px rgba(124, 58, 237, 0.25);
+    animation: chartBarGrow 0.7s ease;
+    transform-origin: bottom;
+}
+
+@keyframes chartBarGrow {
+    from {
+        transform: scaleY(0);
     }
 
-    .quick-action-icon.orange {
-        color: #fb923c;
-        background: rgba(249, 115, 22, 0.14);
+    to {
+        transform: scaleY(1);
+    }
+}
+
+.bar-1 {
+    height: 68%;
+}
+
+.bar-2 {
+    height: 76%;
+}
+
+.bar-3 {
+    height: 72%;
+}
+
+.bar-4 {
+    height: 83%;
+}
+
+.bar-5 {
+    height: 79%;
+}
+
+.bar-6 {
+    height: 91%;
+}
+
+.bar-7 {
+    height: 95%;
+}
+
+.chart-summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 18px;
+    padding-top: 18px;
+    border-top: 1px solid var(--dashboard-border);
+}
+
+    .chart-summary > div {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        color: var(--dashboard-muted);
+        font-size: 11px;
     }
 
+.summary-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: #a855f7;
+}
 
+.chart-summary strong {
+    color: var(--dashboard-text);
+    font-size: 15px;
+    font-weight: 700;
+}
 /* =========================================================
    ACTIVITY TABLE
 ========================================================= */
@@ -1286,4 +1337,15 @@ button {
     .chart-container {
         height: 210px;
     }
+
+    .more-icon {
+        color: var(--dashboard-muted);
+        font-size: 14px;
+        cursor: pointer;
+        transition: color .25s ease;
+    }
+
+        .more-icon:hover {
+            color: var(--dashboard-text);
+        }
 }
