@@ -19,5 +19,10 @@ namespace UniversityAttendanceSystem.Controllers
 
             return View(students.ToList());
         }
+        // GET: Student/Create
+        public ActionResult Create()
+        {
+            return View();
+        }
     }
 }
