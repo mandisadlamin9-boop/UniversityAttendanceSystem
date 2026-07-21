@@ -1,4 +1,5 @@
-﻿using System.Web.Mvc;
+﻿using System.Linq;
+using System.Web.Mvc;
 using UniversityAttendanceSystem.Data;
 using UniversityAttendanceSystem.Models;
 
@@ -10,7 +11,9 @@ namespace UniversityAttendanceSystem.Controllers
 
         public ActionResult Index()
         {
-            return View();
+            var students = db.Students.ToList();
+
+            return View(students);
         }
     }
 }
