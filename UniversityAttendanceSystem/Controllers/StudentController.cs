@@ -1,5 +1,6 @@
 ﻿using System.Linq;
 using System.Web.Mvc;
+using System.Data.Entity;
 using UniversityAttendanceSystem.Data;
 using UniversityAttendanceSystem.Models;
 
@@ -9,11 +10,14 @@ namespace UniversityAttendanceSystem.Controllers
     {
         private readonly ApplicationDbContext db = new ApplicationDbContext();
 
+
         public ActionResult Index()
         {
-            var students = db.Students.ToList();
+            var students = db.Students
+                             .Include(s => s.Account)
+                             .Include(s => s.Programme);
 
-            return View(students);
+            return View(students.ToList());
         }
     }
 }
