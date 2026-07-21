@@ -22,6 +22,11 @@ namespace UniversityAttendanceSystem.Controllers
         // GET: Student/Create
         public ActionResult Create()
         {
+            ViewBag.ProgrammeId = new SelectList(
+                db.Programmes,
+                "ProgrammeId",
+                "ProgrammeName");
+
             return View();
         }
     }
