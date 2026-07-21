@@ -1,5 +1,7 @@
-﻿using System.Linq;
+﻿using System;
+using System.Linq;
 using System.Web;
+using System.Web.Security;
 using UniversityAttendanceSystem.Data;
 using UniversityAttendanceSystem.Services.Interfaces;
 
@@ -32,6 +34,11 @@ namespace UniversityAttendanceSystem.Services.Implementations
                     return false;
                 }
 
+
+                // =========================================
+                // SESSION AUTHENTICATION DATA
+                // =========================================
+
                 HttpContext.Current.Session["AccountId"] =
                     account.AccountId;
 
@@ -41,6 +48,18 @@ namespace UniversityAttendanceSystem.Services.Implementations
                 HttpContext.Current.Session["Role"] =
                     account.Role.ToString();
 
+
+                // =========================================
+                // FORMS AUTHENTICATION
+                // Required by [Authorize]
+                // =========================================
+
+                FormsAuthentication.SetAuthCookie(
+                    account.AccountId.ToString(),
+                    false
+                );
+
+
                 return true;
             }
         }
@@ -48,6 +67,11 @@ namespace UniversityAttendanceSystem.Services.Implementations
 
         public void Logout()
         {
+            // Remove Forms Authentication cookie
+            FormsAuthentication.SignOut();
+
+
+            // Remove session data
             HttpContext.Current.Session.Clear();
 
             HttpContext.Current.Session.Abandon();
@@ -56,13 +80,33 @@ namespace UniversityAttendanceSystem.Services.Implementations
 
         public bool IsAuthenticated()
         {
-            return HttpContext.Current.Session["AccountId"] != null;
+            return
+                HttpContext.Current.User != null &&
+                HttpContext.Current.User.Identity != null &&
+                HttpContext.Current.User.Identity.IsAuthenticated;
         }
 
 
         public int? GetCurrentAccountId()
         {
-            return HttpContext.Current.Session["AccountId"] as int?;
+            if (!IsAuthenticated())
+            {
+                return null;
+            }
+
+
+            int accountId;
+
+
+            if (int.TryParse(
+                HttpContext.Current.User.Identity.Name,
+                out accountId))
+            {
+                return accountId;
+            }
+
+
+            return null;
         }
     }
 }

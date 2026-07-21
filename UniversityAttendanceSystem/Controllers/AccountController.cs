@@ -25,7 +25,17 @@ namespace UniversityAttendanceSystem.Controllers
             return View(new LoginViewModel());
         }
 
+        // =====================================================
+        // GET: Account/Logout
+        // =====================================================
 
+        [HttpGet]
+        public ActionResult Logout()
+        {
+            _authenticationService.Logout();
+
+            return RedirectToAction("Login", "Account");
+        }
         // =====================================================
         // POST: Account/Login
         // =====================================================
@@ -58,11 +68,13 @@ namespace UniversityAttendanceSystem.Controllers
             }
 
 
+
             // Successful login
             return RedirectToAction(
                 "Index",
                 "Dashboard"
             );
+
         }
     }
 }
