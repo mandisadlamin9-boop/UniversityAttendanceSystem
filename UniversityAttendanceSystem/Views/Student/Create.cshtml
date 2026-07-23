@@ -1,90 +1,354 @@
 ﻿@model UniversityAttendanceSystem.Models.Student
 
 @{
-    ViewBag.Title = "Create";
+    ViewBag.Title = "Create Student";
     Layout = "~/Views/Shared/_DashboardLayout.cshtml";
 }
 
-<h2>Create</h2>
+<div class="student-form-page">
 
+    <!-- =========================================
+         PAGE HEADER
+    ========================================== -->
 
-@using (Html.BeginForm()) 
-{
-    @Html.AntiForgeryToken()
-    
-    <div class="form-horizontal">
-        <h4>Student</h4>
-        <hr />
-        @Html.ValidationSummary(true, "", new { @class = "text-danger" })
-        <div class="form-group">
-            @Html.LabelFor(model => model.StudentNumber, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.StudentNumber, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.StudentNumber, "", new { @class = "text-danger" })
-            </div>
+    <div class="student-form-header">
+
+        <div>
+            <h1>Create Student</h1>
+
+            <p>
+                Add a new student to the university attendance system.
+            </p>
         </div>
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.FirstName, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.FirstName, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.FirstName, "", new { @class = "text-danger" })
-            </div>
-        </div>
+        @Html.ActionLink(
+                 "Back to Students",
+                 "Index",
+                 null,
+                 new { @class = "student-form-back" }
+             )
 
-        <div class="form-group">
-            @Html.LabelFor(model => model.LastName, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.LastName, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.LastName, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.Email, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.PhoneNumber, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.PhoneNumber, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.PhoneNumber, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.YearLevel, htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.EditorFor(model => model.YearLevel, new { htmlAttributes = new { @class = "form-control" } })
-                @Html.ValidationMessageFor(model => model.YearLevel, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-        <div class="form-group">
-            @Html.LabelFor(model => model.ProgrammeId, "ProgrammeId", htmlAttributes: new { @class = "control-label col-md-2" })
-            <div class="col-md-10">
-                @Html.DropDownList("ProgrammeId", null, htmlAttributes: new { @class = "form-control" })
-                @Html.ValidationMessageFor(model => model.ProgrammeId, "", new { @class = "text-danger" })
-            </div>
-        </div>
-
-
-        <div class="form-group">
-            <div class="col-md-offset-2 col-md-10">
-                <input type="submit" value="Create" class="btn btn-default" />
-            </div>
-        </div>
     </div>
-}
 
-<div>
-    @Html.ActionLink("Back to List", "Index")
+
+    <!-- =========================================
+         FORM CARD
+    ========================================== -->
+
+    <div class="student-form-card">
+
+        @using (Html.BeginForm())
+        {
+            @Html.AntiForgeryToken()
+
+            @Html.ValidationSummary(
+                     true,
+                     "",
+                     new { @class = "student-form-summary" }
+                 )
+
+
+            <!-- =========================================
+                 PERSONAL INFORMATION
+            ========================================== -->
+
+            <div class="student-form-section">
+
+                <div class="student-form-section-header">
+
+                    <div class="student-form-section-icon">
+                        <i class="fa-solid fa-user"></i>
+                    </div>
+
+                    <div>
+                        <h2>Personal Information</h2>
+
+                        <p>
+                            Enter the student's basic personal details.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="student-form-grid">
+
+                    <!-- STUDENT NUMBER -->
+
+                    <div class="student-form-group">
+
+                        @Html.LabelFor(
+                                 model => model.StudentNumber,
+                                 "Student Number"
+                             )
+
+                        @Html.EditorFor(
+                                 model => model.StudentNumber,
+                                 new
+                                 {
+                                     htmlAttributes = new
+                                     {
+                                         @class = "form-control",
+                                         placeholder = "e.g. STU2026001"
+                                     }
+                                 }
+                             )
+
+                        @Html.ValidationMessageFor(
+                                 model => model.StudentNumber,
+                                 "",
+                                 new { @class = "student-form-validation" }
+                             )
+
+                    </div>
+
+
+                    <!-- FIRST NAME -->
+
+                    <div class="student-form-group">
+
+                        @Html.LabelFor(
+                                 model => model.FirstName,
+                                 "First Name"
+                             )
+
+                        @Html.EditorFor(
+                                 model => model.FirstName,
+                                 new
+                                 {
+                                     htmlAttributes = new
+                                     {
+                                         @class = "form-control",
+                                         placeholder = "Enter first name"
+                                     }
+                                 }
+                             )
+
+                        @Html.ValidationMessageFor(
+                                 model => model.FirstName,
+                                 "",
+                                 new { @class = "student-form-validation" }
+                             )
+
+                    </div>
+
+
+                    <!-- LAST NAME -->
+
+                    <div class="student-form-group">
+
+                        @Html.LabelFor(
+                                 model => model.LastName,
+                                 "Last Name"
+                             )
+
+                        @Html.EditorFor(
+                                 model => model.LastName,
+                                 new
+                                 {
+                                     htmlAttributes = new
+                                     {
+                                         @class = "form-control",
+                                         placeholder = "Enter last name"
+                                     }
+                                 }
+                             )
+
+                        @Html.ValidationMessageFor(
+                                 model => model.LastName,
+                                 "",
+                                 new { @class = "student-form-validation" }
+                             )
+
+                    </div>
+
+
+                    <!-- EMAIL -->
+
+                    <div class="student-form-group">
+
+                        @Html.LabelFor(
+                                 model => model.Email,
+                                 "Email Address"
+                             )
+
+                        @Html.EditorFor(
+                                 model => model.Email,
+                                 new
+                                 {
+                                     htmlAttributes = new
+                                     {
+                                         @class = "form-control",
+                                         placeholder = "student@example.com",
+                                         type = "email"
+                                     }
+                                 }
+                             )
+
+                        @Html.ValidationMessageFor(
+                                 model => model.Email,
+                                 "",
+                                 new { @class = "student-form-validation" }
+                             )
+
+                    </div>
+
+
+                    <!-- PHONE NUMBER -->
+
+                    <div class="student-form-group">
+
+                        @Html.LabelFor(
+                                 model => model.PhoneNumber,
+                                 "Phone Number"
+                             )
+
+                        @Html.EditorFor(
+                                 model => model.PhoneNumber,
+                                 new
+                                 {
+                                     htmlAttributes = new
+                                     {
+                                         @class = "form-control",
+                                         placeholder = "+27 00 000 0000"
+                                     }
+                                 }
+                             )
+
+                        @Html.ValidationMessageFor(
+                                 model => model.PhoneNumber,
+                                 "",
+                                 new { @class = "student-form-validation" }
+                             )
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 ACADEMIC INFORMATION
+            ========================================== -->
+
+            <div class="student-form-section">
+
+                <div class="student-form-section-header">
+
+                    <div class="student-form-section-icon">
+                        <i class="fa-solid fa-graduation-cap"></i>
+                    </div>
+
+                    <div>
+                        <h2>Academic Information</h2>
+
+                        <p>
+                            Assign the student to their academic programme.
+                        </p>
+                    </div>
+
+                </div>
+
+
+                <div class="student-form-grid">
+
+                    <!-- YEAR LEVEL -->
+
+                    <div class="student-form-group">
+
+                        @Html.LabelFor(
+                                 model => model.YearLevel,
+                                 "Year Level"
+                             )
+
+                        @Html.EditorFor(
+                                 model => model.YearLevel,
+                                 new
+                                 {
+                                     htmlAttributes = new
+                                     {
+                                         @class = "form-control",
+                                         placeholder = "e.g. 1",
+                                         min = "1"
+                                     }
+                                 }
+                             )
+
+                        @Html.ValidationMessageFor(
+                                 model => model.YearLevel,
+                                 "",
+                                 new { @class = "student-form-validation" }
+                             )
+
+                    </div>
+
+
+                    <!-- PROGRAMME -->
+
+                    <div class="student-form-group">
+
+                        @Html.LabelFor(
+                                 model => model.ProgrammeId,
+                                 "Programme"
+                             )
+
+                        @Html.DropDownList(
+                                 "ProgrammeId",
+                                 null,
+                                 "Select a programme",
+                                 new
+                                 {
+                                     @class = "form-control"
+                                 }
+                             )
+
+                        @Html.ValidationMessageFor(
+                                 model => model.ProgrammeId,
+                                 "",
+                                 new { @class = "student-form-validation" }
+                             )
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- =========================================
+                 FORM ACTIONS
+            ========================================== -->
+
+            <div class="student-form-actions">
+
+                @Html.ActionLink(
+                         "Cancel",
+                         "Index",
+                         null,
+                         new { @class = "student-form-button cancel" }
+                     )
+
+                <button type="submit"
+                        class="student-form-button submit">
+
+                    <i class="fa-solid fa-user-plus"></i>
+
+                    Create Student
+
+                </button>
+
+            </div>
+
+        }
+
+    </div>
+
 </div>
 
+
 @section Scripts {
+
     @Scripts.Render("~/bundles/jqueryval")
+
 }

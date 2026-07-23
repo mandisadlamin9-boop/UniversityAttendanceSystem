@@ -1,0 +1,336 @@
+﻿/* =========================================================
+   UNIVERSITY ATTENDANCE SYSTEM
+   STUDENT MODULE DESIGN SYSTEM
+========================================================= */
+
+
+/* =========================================================
+   STUDENT FORM PAGE
+========================================================= */
+
+.student-form-page {
+    width: 100%;
+    max-width: 1100px;
+    margin: 0 auto;
+    animation: studentFadeIn 0.5s ease forwards;
+}
+
+
+/* =========================================================
+   PAGE HEADER
+========================================================= */
+
+.student-form-header {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 20px;
+    margin-bottom: 28px;
+}
+
+    .student-form-header h1 {
+        margin: 0;
+        color: var(--dashboard-text);
+        font-size: clamp(26px, 3vw, 36px);
+        font-weight: 700;
+        letter-spacing: -1px;
+    }
+
+    .student-form-header p {
+        margin-top: 8px;
+        color: var(--dashboard-muted);
+        font-size: 13px;
+    }
+
+.student-form-back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 15px;
+    border: 1px solid var(--dashboard-border);
+    border-radius: 10px;
+    color: var(--dashboard-muted);
+    background: var(--dashboard-surface);
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.25s ease;
+}
+
+    .student-form-back:hover {
+        color: var(--dashboard-text);
+        border-color: var(--dashboard-primary);
+        transform: translateY(-2px);
+    }
+
+
+/* =========================================================
+   FORM CARD
+========================================================= */
+
+.student-form-card {
+    padding: 30px;
+    border: 1px solid var(--dashboard-border);
+    border-radius: var(--dashboard-radius-lg);
+    background: var(--dashboard-surface);
+    box-shadow: 0 18px 45px rgba(0, 0, 0, 0.08);
+}
+
+
+/* =========================================================
+   FORM SECTION
+========================================================= */
+
+.student-form-section {
+    margin-bottom: 32px;
+}
+
+    .student-form-section:last-of-type {
+        margin-bottom: 0;
+    }
+
+.student-form-section-header {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    padding-bottom: 17px;
+    margin-bottom: 24px;
+    border-bottom: 1px solid var(--dashboard-border);
+}
+
+.student-form-section-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    color: #c084fc;
+    background: rgba(168, 85, 247, 0.14);
+    flex-shrink: 0;
+}
+
+.student-form-section-header h2 {
+    margin: 0;
+    color: var(--dashboard-text);
+    font-size: 16px;
+    font-weight: 650;
+}
+
+.student-form-section-header p {
+    margin: 4px 0 0;
+    color: var(--dashboard-muted);
+    font-size: 11px;
+}
+
+
+/* =========================================================
+   FORM GRID
+========================================================= */
+
+.student-form-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 22px;
+}
+
+.student-form-group {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+    .student-form-group.full-width {
+        grid-column: 1 / -1;
+    }
+
+
+    /* =========================================================
+   LABELS
+========================================================= */
+
+    .student-form-group label {
+        color: var(--dashboard-text);
+        font-size: 12px;
+        font-weight: 600;
+    }
+
+
+    /* =========================================================
+   INPUTS AND SELECTS
+========================================================= */
+
+    .student-form-group input,
+    .student-form-group select {
+        width: 100%;
+        height: 46px;
+        padding: 0 14px;
+        border: 1px solid var(--dashboard-border);
+        border-radius: 10px;
+        outline: none;
+        color: var(--dashboard-text);
+        background: var(--dashboard-surface-light);
+        font-family: inherit;
+        font-size: 12px;
+        transition: border-color 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+    }
+
+        .student-form-group input::placeholder {
+            color: var(--dashboard-muted);
+        }
+
+        .student-form-group input:focus,
+        .student-form-group select:focus {
+            border-color: var(--dashboard-primary);
+            box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.12);
+            background: var(--dashboard-surface);
+        }
+
+
+    /* =========================================================
+   SELECT DROPDOWN
+========================================================= */
+
+    .student-form-group select {
+        cursor: pointer;
+    }
+
+
+/* =========================================================
+   VALIDATION
+========================================================= */
+
+.student-form-validation {
+    display: block;
+    margin-top: 2px;
+    color: #f87171;
+    font-size: 10px;
+}
+
+.student-form-summary {
+    padding: 13px 15px;
+    margin-bottom: 22px;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    border-radius: 10px;
+    color: #f87171;
+    background: rgba(239, 68, 68, 0.08);
+    font-size: 12px;
+}
+
+
+/* =========================================================
+   FORM ACTIONS
+========================================================= */
+
+.student-form-actions {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 12px;
+    padding-top: 25px;
+    margin-top: 30px;
+    border-top: 1px solid var(--dashboard-border);
+}
+
+.student-form-button {
+    height: 43px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    padding: 0 19px;
+    border-radius: 10px;
+    font-size: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s ease;
+}
+
+
+    /* CANCEL BUTTON */
+
+    .student-form-button.cancel {
+        color: var(--dashboard-muted);
+        border: 1px solid var(--dashboard-border);
+        background: transparent;
+    }
+
+        .student-form-button.cancel:hover {
+            color: var(--dashboard-text);
+            background: var(--dashboard-surface-light);
+        }
+
+
+    /* SUBMIT BUTTON */
+
+    .student-form-button.submit {
+        color: #ffffff;
+        border: none;
+        background: linear-gradient( 135deg, #9333ea, #4f46e5 );
+        box-shadow: 0 8px 20px rgba(124, 58, 237, 0.22);
+    }
+
+        .student-form-button.submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 12px 25px rgba(124, 58, 237, 0.32);
+        }
+
+
+/* =========================================================
+   ANIMATION
+========================================================= */
+
+@keyframes studentFadeIn {
+
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+
+/* =========================================================
+   RESPONSIVE
+========================================================= */
+
+@media (max-width: 800px) {
+
+    .student-form-header {
+        flex-direction: column;
+    }
+
+    .student-form-back {
+        align-self: flex-start;
+    }
+}
+
+
+@media (max-width: 650px) {
+
+    .student-form-card {
+        padding: 20px;
+    }
+
+    .student-form-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .student-form-group.full-width {
+        grid-column: auto;
+    }
+
+    .student-form-actions {
+        flex-direction: column-reverse;
+        align-items: stretch;
+    }
+
+    .student-form-button {
+        width: 100%;
+    }
+}

@@ -19,8 +19,8 @@
           rel="stylesheet" />
 
     <!-- Dashboard CSS -->
-    <link rel="stylesheet"
-          href="@Url.Content("~/Content/dashboard.css")" />
+    <link rel="stylesheet" href="~/Content/dashboard.css" />
+    <link rel="stylesheet" href="~/Content/students.css" />
 </head>
 
 <body>
@@ -53,7 +53,7 @@
                 <nav class="sidebar-navigation">
 
                     <a href="@Url.Action("Index", "Dashboard")"
-                       class="sidebar-link active">
+                       class="sidebar-link @(ViewContext.RouteData.Values["controller"].ToString() == "Dashboard" ? "active" : "")">
 
                         <i class="fa-solid fa-table-cells-large"></i>
 
@@ -71,13 +71,14 @@
                     </a>
 
 
-                    <a href="@Url.Action("Index", "Student")" class="sidebar-link">
+                    <a href="@Url.Action("Index", "Student")"
+                           class="sidebar-link @(ViewContext.RouteData.Values["controller"].ToString() == "Student" ? "active" : "")">
 
-                        <i class="fa-solid fa-users"></i>
+                                 <i class="fa-solid fa-users"></i>
 
-                        <span>Students</span>
+                                <span>Students</span>
 
-                    </a>
+                            </a>
 
                     <a href="#" class="sidebar-link">
 
