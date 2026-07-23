@@ -1,76 +1,347 @@
 ﻿@model IEnumerable<UniversityAttendanceSystem.Models.Student>
 
 @{
-    ViewBag.Title = "Index";
+    ViewBag.Title = "Students";
     Layout = "~/Views/Shared/_DashboardLayout.cshtml";
 }
 
-<h2>Index</h2>
+<div class="student-page">
 
-<p>
-    @Html.ActionLink("Create New", "Create")
-</p>
-<table class="table">
-    <tr>
-        <th>
-            @Html.DisplayNameFor(model => model.Account.Email)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Programme.ProgrammeCode)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.StudentNumber)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.FirstName)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.LastName)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.Email)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.PhoneNumber)
-        </th>
-        <th>
-            @Html.DisplayNameFor(model => model.YearLevel)
-        </th>
-        <th></th>
-    </tr>
+    <!-- =========================================
+         PAGE HEADER
+    ========================================== -->
 
-@foreach (var item in Model) {
-    <tr>
-        <td>
-            @Html.DisplayFor(modelItem => item.Account.Email)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Programme.ProgrammeCode)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.StudentNumber)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.FirstName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.LastName)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.Email)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.PhoneNumber)
-        </td>
-        <td>
-            @Html.DisplayFor(modelItem => item.YearLevel)
-        </td>
-        <td>
-            @Html.ActionLink("Edit", "Edit", new { id=item.StudentId }) |
-            @Html.ActionLink("Details", "Details", new { id=item.StudentId }) |
-            @Html.ActionLink("Delete", "Delete", new { id=item.StudentId })
-        </td>
-    </tr>
+    <div class="student-page-header">
+
+        <div>
+            <span class="student-eyebrow">
+                <i class="fa-solid fa-users"></i>
+                STUDENT MANAGEMENT
+            </span>
+
+            <h1>Students</h1>
+
+            <p>
+                Manage student records, academic information, and enrollment details.
+            </p>
+        </div>
+
+        <div class="student-header-actions">
+
+            <a href="@Url.Action("Create", "Student")"
+               class="student-btn student-btn-primary">
+
+                <i class="fa-solid fa-plus"></i>
+
+                Add Student
+
+            </a>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         STUDENT STATISTICS
+    ========================================== -->
+
+    <div class="student-stats-grid">
+
+        <div class="student-stat-card">
+
+            <div class="student-stat-icon purple">
+                <i class="fa-solid fa-users"></i>
+            </div>
+
+            <div>
+                <span>Total Students</span>
+                <strong>@Model.Count()</strong>
+            </div>
+
+        </div>
+
+
+        <div class="student-stat-card">
+
+            <div class="student-stat-icon blue">
+                <i class="fa-solid fa-user-graduate"></i>
+            </div>
+
+            <div>
+                <span>Active Students</span>
+                <strong>@Model.Count()</strong>
+            </div>
+
+        </div>
+
+
+        <div class="student-stat-card">
+
+            <div class="student-stat-icon green">
+                <i class="fa-solid fa-graduation-cap"></i>
+            </div>
+
+            <div>
+                <span>Programmes</span>
+                <strong>
+                    @(Model
+        .Where(s => s.Programme != null)
+        .Select(s => s.ProgrammeId)
+        .Distinct()
+        .Count())
+                </strong>
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- =========================================
+         STUDENT TABLE
+    ========================================== -->
+
+    <div class="student-table-card">
+
+        <div class="student-table-header">
+
+            <div>
+                <h2>All Students</h2>
+
+                <p>
+                    View and manage registered students.
+                </p>
+            </div>
+
+            <div class="student-table-tools">
+
+                <div class="student-search">
+
+                    <i class="fa-solid fa-magnifying-glass"></i>
+
+                    <input type="text"
+                           id="studentSearch"
+                           placeholder="Search students..." />
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="student-table-wrapper">
+
+            <table class="student-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Student</th>
+
+                        <th>Student Number</th>
+
+                        <th>Programme</th>
+
+                        <th>Email</th>
+
+                        <th>Year Level</th>
+
+                        <th class="student-actions-column">
+                            Actions
+                        </th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody id="studentTableBody">
+
+                    @foreach (var item in Model)
+                    {
+                        <tr class="student-row">
+
+                            <td>
+
+                                <div class="student-identity">
+
+                                    <div class="student-avatar">
+                                        @item.FirstName.Substring(0, 1)
+                                    </div>
+
+                                    <div>
+
+                                        <strong>
+                                            @item.FirstName @item.LastName
+                                        </strong>
+
+                                        <span>
+                                            @item.Email
+                                        </span>
+
+                                    </div>
+
+                                </div>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="student-number">
+                                    @item.StudentNumber
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                @if (item.Programme != null)
+                                {
+                                    <span class="student-programme">
+                                        @item.Programme.ProgrammeCode
+                                    </span>
+                                }
+                                else
+                                {
+                                    <span class="student-muted">
+                                        Not assigned
+                                    </span>
+                                }
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="student-email">
+                                    @item.Email
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <span class="student-year">
+                                    Year @item.YearLevel
+                                </span>
+
+                            </td>
+
+
+                            <td>
+
+                                <div class="student-actions">
+
+                                    <a href="@Url.Action("Details", "Student", new { id = item.StudentId })"
+                                       class="student-action-btn"
+                                       title="View Details">
+
+                                        <i class="fa-solid fa-eye"></i>
+
+                                    </a>
+
+
+                                    <a href="@Url.Action("Edit", "Student", new { id = item.StudentId })"
+                                       class="student-action-btn"
+                                       title="Edit Student">
+
+                                        <i class="fa-solid fa-pen"></i>
+
+                                    </a>
+
+
+                                    <a href="@Url.Action("Delete", "Student", new { id = item.StudentId })"
+                                       class="student-action-btn danger"
+                                       title="Delete Student">
+
+                                        <i class="fa-solid fa-trash"></i>
+
+                                    </a>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+                    }
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+
+        @if (!Model.Any())
+        {
+            <div class="student-empty-state">
+
+                <div class="student-empty-icon">
+
+                    <i class="fa-solid fa-users"></i>
+
+                </div>
+
+                <h3>No students found</h3>
+
+                <p>
+                    Start by adding your first student to the system.
+                </p>
+
+                <a href="@Url.Action("Create", "Student")"
+                   class="student-btn student-btn-primary">
+
+                    <i class="fa-solid fa-plus"></i>
+
+                    Add First Student
+
+                </a>
+
+            </div>
+        }
+
+    </div>
+
+</div>
+
+
+@section Scripts {
+
+    <script>document.addEventListener("DOMContentLoaded", function () {
+
+            const searchInput =
+                document.getElementById("studentSearch");
+
+            const rows =
+                document.querySelectorAll(".student-row");
+
+
+            searchInput.addEventListener("input", function () {
+
+                const searchValue =
+                    this.value.toLowerCase();
+
+
+                rows.forEach(function (row) {
+
+                    const rowText =
+                        row.textContent.toLowerCase();
+
+
+                    row.style.display =
+                        rowText.includes(searchValue)
+                            ? ""
+                            : "none";
+
+                });
+
+            });
+
+        });</script>
+
 }
-
-</table>

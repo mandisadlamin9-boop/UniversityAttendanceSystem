@@ -14,38 +14,39 @@
     <div class="student-form-header">
 
         <div>
+
             <h1>Create Student</h1>
 
             <p>
                 Add a new student to the university attendance system.
             </p>
+
         </div>
 
-        @Html.ActionLink(
-                 "Back to Students",
-                 "Index",
-                 null,
-                 new { @class = "student-form-back" }
-             )
+        <a href="@Url.Action("Index", "Student")"
+           class="student-form-back">
+
+            <i class="fa-solid fa-arrow-left"></i>
+
+            Back to Students
+
+        </a>
 
     </div>
 
 
-    <!-- =========================================
-         FORM CARD
-    ========================================== -->
+    @using (Html.BeginForm("Create", "Student", FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
 
-    <div class="student-form-card">
+        @Html.ValidationSummary(
+                 true,
+                 "",
+                 new { @class = "student-form-summary" }
+             )
 
-        @using (Html.BeginForm())
-        {
-            @Html.AntiForgeryToken()
 
-            @Html.ValidationSummary(
-                     true,
-                     "",
-                     new { @class = "student-form-summary" }
-                 )
+        <div class="student-form-card">
 
 
             <!-- =========================================
@@ -57,21 +58,26 @@
                 <div class="student-form-section-header">
 
                     <div class="student-form-section-icon">
+
                         <i class="fa-solid fa-user"></i>
+
                     </div>
 
                     <div>
+
                         <h2>Personal Information</h2>
 
                         <p>
                             Enter the student's basic personal details.
                         </p>
+
                     </div>
 
                 </div>
 
 
                 <div class="student-form-grid">
+
 
                     <!-- STUDENT NUMBER -->
 
@@ -97,7 +103,10 @@
                         @Html.ValidationMessageFor(
                                  model => model.StudentNumber,
                                  "",
-                                 new { @class = "student-form-validation" }
+                                 new
+                                 {
+                                     @class = "student-form-validation"
+                                 }
                              )
 
                     </div>
@@ -127,7 +136,10 @@
                         @Html.ValidationMessageFor(
                                  model => model.FirstName,
                                  "",
-                                 new { @class = "student-form-validation" }
+                                 new
+                                 {
+                                     @class = "student-form-validation"
+                                 }
                              )
 
                     </div>
@@ -157,7 +169,10 @@
                         @Html.ValidationMessageFor(
                                  model => model.LastName,
                                  "",
-                                 new { @class = "student-form-validation" }
+                                 new
+                                 {
+                                     @class = "student-form-validation"
+                                 }
                              )
 
                     </div>
@@ -179,8 +194,8 @@
                                      htmlAttributes = new
                                      {
                                          @class = "form-control",
-                                         placeholder = "student@example.com",
-                                         type = "email"
+                                         type = "email",
+                                         placeholder = "student@example.com"
                                      }
                                  }
                              )
@@ -188,13 +203,16 @@
                         @Html.ValidationMessageFor(
                                  model => model.Email,
                                  "",
-                                 new { @class = "student-form-validation" }
+                                 new
+                                 {
+                                     @class = "student-form-validation"
+                                 }
                              )
 
                     </div>
 
 
-                    <!-- PHONE NUMBER -->
+                    <!-- PHONE -->
 
                     <div class="student-form-group">
 
@@ -218,7 +236,10 @@
                         @Html.ValidationMessageFor(
                                  model => model.PhoneNumber,
                                  "",
-                                 new { @class = "student-form-validation" }
+                                 new
+                                 {
+                                     @class = "student-form-validation"
+                                 }
                              )
 
                     </div>
@@ -237,21 +258,26 @@
                 <div class="student-form-section-header">
 
                     <div class="student-form-section-icon">
+
                         <i class="fa-solid fa-graduation-cap"></i>
+
                     </div>
 
                     <div>
+
                         <h2>Academic Information</h2>
 
                         <p>
                             Assign the student to their academic programme.
                         </p>
+
                     </div>
 
                 </div>
 
 
                 <div class="student-form-grid">
+
 
                     <!-- YEAR LEVEL -->
 
@@ -269,8 +295,7 @@
                                      htmlAttributes = new
                                      {
                                          @class = "form-control",
-                                         placeholder = "e.g. 1",
-                                         min = "1"
+                                         placeholder = "e.g. 1"
                                      }
                                  }
                              )
@@ -278,7 +303,10 @@
                         @Html.ValidationMessageFor(
                                  model => model.YearLevel,
                                  "",
-                                 new { @class = "student-form-validation" }
+                                 new
+                                 {
+                                     @class = "student-form-validation"
+                                 }
                              )
 
                     </div>
@@ -306,7 +334,10 @@
                         @Html.ValidationMessageFor(
                                  model => model.ProgrammeId,
                                  "",
-                                 new { @class = "student-form-validation" }
+                                 new
+                                 {
+                                     @class = "student-form-validation"
+                                 }
                              )
 
                     </div>
@@ -317,17 +348,18 @@
 
 
             <!-- =========================================
-                 FORM ACTIONS
+                 ACTIONS
             ========================================== -->
 
             <div class="student-form-actions">
 
-                @Html.ActionLink(
-                         "Cancel",
-                         "Index",
-                         null,
-                         new { @class = "student-form-button cancel" }
-                     )
+                <a href="@Url.Action("Index", "Student")"
+                   class="student-form-button cancel">
+
+                    Cancel
+
+                </a>
+
 
                 <button type="submit"
                         class="student-form-button submit">
@@ -340,9 +372,8 @@
 
             </div>
 
-        }
-
-    </div>
+        </div>
+    }
 
 </div>
 
